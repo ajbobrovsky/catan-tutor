@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+sessions/
+.catan-tutor.json
+dry-run.png

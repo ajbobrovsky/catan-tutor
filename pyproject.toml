@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "catan-tutor"
+version = "0.1.0"
+description = "Real-time Settlers of Catan coach that watches Catan Universe and suggests moves"
+requires-python = ">=3.11"
+dependencies = [
+    "anthropic>=2.0",
+    "pillow>=10",
+    "rich>=13",
+    "pydantic>=2",
+]
+
+[project.optional-dependencies]
+x11 = ["mss>=9"]
+dev = ["pytest>=8"]
+
+[project.scripts]
+catan-tutor = "catan_tutor.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["catan_tutor*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
